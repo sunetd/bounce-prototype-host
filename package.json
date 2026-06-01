@@ -1,0 +1,19 @@
+{
+  "name": "bounce-prototype-host",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Cross-origin host for uploaded HTML prototypes used by the Bounce client-feedback app. Verifies a per-session JWT, fetches the file from Supabase Storage via service role, and streams it back with a sandbox-friendly CSP.",
+  "type": "module",
+  "scripts": {
+    "build": "echo 'no build step — Netlify Functions are compiled by Netlify'",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@netlify/functions": "^2.8.1",
+    "@supabase/supabase-js": "^2.45.4"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.2",
+    "@types/node": "^20.16.5"
+  }
+}

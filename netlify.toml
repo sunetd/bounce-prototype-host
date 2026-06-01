@@ -1,0 +1,31 @@
+# bounce-prototype-host — Netlify site config.
+#
+# This site has ONE job: serve uploaded HTML prototypes from a different
+# origin than Bounce itself, so the embedded HTML can't read Bounce's
+# session/cookies even if it's hostile.
+#
+# Routes:
+#   /                              → public/index.html (branded landing,
+#                                     no prototype content, no JWT logic)
+#   /p/:uuid/index.html?t=<jwt>    → netlify/functions/serve
+#   /robots.txt                    → public/robots.txt (Disallow: /)
+
+[build]
+  publish = "public"
+  functions = "netlify/functions"
+
+# Route every prototype request to the serve function. The function reads
+# the uuid from the URL path and the JWT from `?t=`.
+[[redirects]]
+  from = "/p/*"
+  to = "/.netlify/functions/serve"
+  status = 200
+  force = true
+
+# Belt-and-braces: also map the raw function path so direct hits work in
+# local netlify-dev / for debugging.
+[[redirects]]
+  from = "/.netlify/functions/serve/*"
+  to = "/.netlify/functions/serve"
+  status = 200
+  force = true

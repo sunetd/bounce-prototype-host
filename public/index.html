@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>Bounce prototype host</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f7f4ee;
+        --ink: #1a130d;
+        --muted: #6b5e54;
+        --border: #e7ddd0;
+        --acc: #b85c4a;
+      }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; padding: 0; height: 100%; }
+      body {
+        background: var(--bg);
+        color: var(--ink);
+        font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+          Roboto, sans-serif;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+      }
+      .card {
+        max-width: 480px;
+        width: 100%;
+        background: #fff;
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 28px;
+        box-shadow: 0 1px 0 rgba(0,0,0,0.03), 0 12px 32px rgba(26,19,13,0.06);
+      }
+      .badge {
+        display: inline-block;
+        font-size: 11px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--acc);
+        background: rgba(184,92,74,0.08);
+        padding: 4px 8px;
+        border-radius: 999px;
+        margin-bottom: 14px;
+      }
+      h1 {
+        font-size: 22px;
+        letter-spacing: -0.02em;
+        margin: 0 0 10px;
+      }
+      p {
+        font-size: 14px;
+        line-height: 1.6;
+        color: var(--muted);
+        margin: 0 0 12px;
+      }
+      code {
+        font-family: ui-monospace, "JetBrains Mono", monospace;
+        font-size: 12.5px;
+        background: var(--bg);
+        padding: 1px 5px;
+        border-radius: 4px;
+      }
+      a { color: var(--acc); text-decoration: none; }
+      a:hover { text-decoration: underline; }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <span class="badge">Bounce · prototype host</span>
+      <h1>This origin serves design prototypes.</h1>
+      <p>
+        It's intentionally separate from the main Bounce app so embedded
+        HTML can't read your session. Pages live at
+        <code>/p/&lt;id&gt;/index.html</code> and require a valid session
+        token issued by Bounce.
+      </p>
+      <p>
+        If you're trying to view a prototype, open it through the Bounce
+        client link your team sent you.
+      </p>
+    </main>
+  </body>
+</html>
